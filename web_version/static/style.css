@@ -1,0 +1,117 @@
+:root {
+  --bg: #1e1e1e;
+  --panel: #2a2a2a;
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --accent: #6ea8fe;
+  --error: #ff8a80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+main {
+  width: 100%;
+  max-width: 640px;
+  padding: 32px 20px;
+}
+
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+.hint { color: var(--muted); margin: 0 0 20px; }
+
+.workspace {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* The canvas bitmap stays 280x280 (what the model expects); only its display size shrinks. */
+#pad {
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: #000;
+  border: 2px solid #555;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;   /* drawing with a finger must not scroll the page */
+}
+
+.result {
+  flex: 1;
+  min-width: 200px;
+}
+
+.digit {
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 7rem;
+}
+
+.guesses {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.guesses li {
+  display: grid;
+  grid-template-columns: 1.2em 1fr 4em;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.bar {
+  height: 10px;
+  background: var(--panel);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.pct { text-align: right; color: var(--muted); }
+
+.status { color: var(--muted); min-height: 1.5em; }
+.status.error { color: var(--error); }
+
+button {
+  margin-top: 20px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #666;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--accent); }
+
+kbd {
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid #555;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 6px;
+}

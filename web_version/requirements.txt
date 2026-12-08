@@ -1,0 +1,9 @@
+# Web version only. Install together with the shared core:
+#   .venv/bin/pip install -r requirements.txt -r web_version/requirements.txt
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0

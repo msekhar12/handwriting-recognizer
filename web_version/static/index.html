@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handwritten digit recognizer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Handwritten digit recognizer</h1>
+    <p class="hint">Draw a digit from 0 to 9 in the black box.</p>
+
+    <div class="workspace">
+      <canvas id="pad" width="280" height="280" aria-label="Drawing area"></canvas>
+
+      <section class="result" aria-live="polite">
+        <div id="digit" class="digit">?</div>
+        <ol id="guesses" class="guesses"></ol>
+        <p id="status" class="status"></p>
+      </section>
+    </div>
+
+    <button id="clear" type="button">Clear <kbd>space</kbd></button>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

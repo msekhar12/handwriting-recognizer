@@ -1,0 +1,7 @@
+# Shared recognition core (preprocess.py, train.py, recognizer.py), used by web_version and desktop_version.
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+pillow==13.0.0
+joblib==1.6.0
+certifi==2026.11.20
